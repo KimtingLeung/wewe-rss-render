@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: wewe-rss
+    env: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: DATABASE_TYPE
+        value: sqlite
+      - key: AUTH_CODE
+        sync: false
+      - key: CRON_EXPRESSION
+        value: "5 6 * * *"
+      - key: UPDATE_DELAY_TIME
+        value: "60"
+      - key: MAX_REQUEST_PER_MINUTE
+        value: "20"
+      - key: PLATFORM_URL
+        value: https://weread.965111.xyz
+      - key: FEED_MODE
+        value: fulltext
+      - key: TZ
+        value: Asia/Shanghai
+    disk:
+      name: wewe-rss-data
+      mountPath: /app/data
+      sizeGB: 1
